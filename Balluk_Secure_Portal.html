@@ -60,49 +60,78 @@
   .ds-tbl td.left,.ds-tbl th.left{text-align:left}
 
   @page {
-    size: A4 portrait;
-    margin: 7mm;
+    size: A4 landscape;
+    margin: 6mm;
   }
 
   @media print {
+    html, body {
+      width: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     body * { visibility: hidden; }
+    #cardModal, .mbox {
+      position: static !important;
+      inset: auto !important;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+    }
     #printArea, #printArea * { visibility: visible; }
     #printArea {
       position: static;
       width: 100%;
+      margin: 0;
+      padding: 0;
     }
     .rc-paper {
+      width: 100%;
       border: 1.5px solid #000;
-      padding: 7px 9px;
+      padding: 6px 9px;
       font-size: 9px;
-      line-height: 1.25;
+      line-height: 1.2;
       margin-bottom: 0;
       box-sizing: border-box;
       break-inside: avoid;
       page-break-inside: avoid;
     }
+    .rc-top-meta {
+      font-size: 9px;
+      margin-bottom: 2px;
+    }
     .rc-school {
-      padding-bottom: 4px;
-      margin-bottom: 5px;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
     }
     .rc-school h2 {
-      font-size: 15px;
+      font-size: 14.5px;
+    }
+    .rc-school .addr {
+      font-size: 9.5px;
     }
     .rc-title {
-      font-size: 11px;
-      padding: 2px 12px;
+      font-size: 10.5px;
+      padding: 1.5px 12px;
       margin-top: 2px;
     }
     .rc-st-bar, .rc-sum-bar {
-      padding: 4px 7px;
-      margin-top: 5px;
-      margin-bottom: 5px;
+      padding: 3.5px 8px;
+      margin-top: 4px;
+      margin-bottom: 4px;
       font-size: 9.5px;
       gap: 6px;
     }
     .rc-grid-2 {
       grid-template-columns: 1.22fr 1.05fr;
-      gap: 6px;
+      gap: 7px;
     }
     .rc-tbl th, .rc-tbl td {
       padding: 2px 3px;
@@ -111,26 +140,28 @@
     .rc-foot-grid {
       grid-template-columns: 1.1fr 1fr 1fr;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 8.5px;
     }
     .rc-box {
-      padding: 4px 6px;
+      padding: 3.5px 6px;
     }
     .rc-sigs {
-      margin-top: 22px;
-      padding-top: 4px;
+      margin-top: 18px;
+      padding-top: 3px;
       font-size: 9.5px;
     }
     .ds-paper {
+      width: 100%;
       border: 1px solid #000;
       padding: 6px;
+      box-sizing: border-box;
     }
     .ds-tbl th, .ds-tbl td {
       padding: 2px 3px;
-      font-size: 8px;
+      font-size: 8.5px;
     }
-    .noprint { display: none; }
+    .noprint { display: none !important; }
   }
 </style>
 </head>
